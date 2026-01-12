@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Flocus Pomodoro</title>
+    <link rel="icon" type="image/png" href="/static/favicon.png">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>What do you want to focus on?</h1>
+        <div class="mode-buttons">
+            <button id="focusBtn" class="active">Focus</button>
+            <button id="shortBreakBtn">Short Break</button>
+            <button id="longBreakBtn">Long Break</button>
+        </div>
+        <div class="timer" id="timer">25:00</div>
+        <div class="controls">
+            <button id="startBtn">Start</button>
+            <button id="pauseBtn">Pause</button>
+            <button id="resetBtn">Skip</button>
+            <!-- <button id="skipBtn">⏭️</button> -->
+        </div>
+        <div class="dots" id="dots"></div>
+        <div id="sessions"></div>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>

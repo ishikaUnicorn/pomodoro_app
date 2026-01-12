@@ -1,0 +1,98 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: url('/static/background.png') no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+}
+
+.container {
+    margin: 80px auto 40px auto; /* Moves app lower */
+    background: rgba(0,0,0,0.3);
+    max-width: 500px;
+    border-radius: 20px;
+    padding: 30px 30px 20px 30px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    text-align: center;
+}
+
+h1 {
+    font-size: 2em;
+    margin-bottom: 90px;
+}
+
+.mode-buttons button {
+    margin: 0 10px;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 16px;
+    background: #6c47ff;
+    color: #fff;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.mode-buttons button:not(.active) {
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    border: 2px solid #fff;
+}
+
+.mode-buttons .active {
+    background: #6c47ff;
+    color: #fff;
+}
+
+.timer {
+    font-size: 6em;
+    margin: 30px 0 20px 0;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.controls button {
+    margin: 0 10px;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 12px;
+    background: #6c47ff;
+    color: #fff;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#dots {
+    margin: 20px 0 10px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Move below controls */
+    position: relative;
+    top: 60px;
+}
+
+.dot-row {
+    margin-bottom: 6px;
+}
+
+.dot {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin: 0 4px;
+    border-radius: 50%;
+    background: #6c47ff;
+    opacity: 1;
+    border: 2px solid #6c47ff;
+}
+
+.dot.focus { background: #6c47ff; }
+.dot.short { background: #ffb347; }
+.dot.long { background: #ff6f61; }
+
+.controls {
+    margin-bottom: 50px;
+}
