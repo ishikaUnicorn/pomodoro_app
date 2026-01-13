@@ -11,6 +11,8 @@ let timeLeft = MODES[currentMode].minutes * 60;
 let isRunning = false;
 let focusCount = 0;
 let lastSessionDate = new Date().toDateString();
+let paused = false;
+let pausedTime = 0;
 
 const timerEl = document.getElementById('timer');
 const startBtn = document.getElementById('startBtn');
@@ -51,18 +53,19 @@ function setMode(mode) {
     if (mode === "short") shortBreakBtn.classList.add('active');
     if (mode === "long") longBreakBtn.classList.add('active');
     stopTimer();
-    notifySessionDone(); 
+    // notifySessionDone(); // REMOVE this line if present
 }
 
 function startTimer() {
     if (isRunning) return;
     isRunning = true;
+    paused = false;
     timer = setInterval(() => {
         if (timeLeft > 0) {
             timeLeft--;
             updateTimerDisplay();
         } else {
-            stopTimer();
+            stopTimer(false); // Don't set paused=true on auto-stop
             addSessionDot();
             notifySessionDone();
             // Pomodoro auto-switch logic
@@ -90,12 +93,29 @@ function startTimer() {
             }
         }
     }, 1000);
+    pauseBtn.textContent = 'Pause';
 }
 
-function stopTimer() {
+function stopTimer(setPaused = true) {
     isRunning = false;
     if (timer) clearInterval(timer);
+    if (setPaused) {
+        paused = true;
+        pausedTime = timeLeft;
+        pauseBtn.textContent = 'Resume';
+    }
 }
+
+pauseBtn.onclick = function() {
+    if (isRunning) {
+        stopTimer();
+    } else if (paused) {
+        isRunning = false;
+        timeLeft = pausedTime;
+        paused = false;
+        startTimer();
+    }
+};
 
 function resetTimer() {
     stopTimer();
@@ -124,18 +144,17 @@ function loadSessions() {
     fetch('/sessions')
         .then(res => res.json())
         .then(data => {
-            console.log('Loaded sessions:', data.sessions);
             dotsEl.innerHTML = '';
-            Object.entries(data.sessions).forEach(([date, sessions]) => {
-                const row = document.createElement('div');
-                row.className = 'dot-row';
-                sessions.forEach(type => {
-                    const dot = document.createElement('span');
-                    dot.className = 'dot ' + (type === 'focus' ? 'focus' : (type === 'short' ? 'short' : 'long'));
-                    row.appendChild(dot);
-                });
-                dotsEl.appendChild(row);
+            const today = new Date().toISOString().slice(0, 10);
+            const sessions = data.sessions[today] || [];
+            const row = document.createElement('div');
+            row.className = 'dot-row';
+            sessions.forEach(type => {
+                const dot = document.createElement('span');
+                dot.className = 'dot ' + (type === 'focus' ? 'focus' : (type === 'short' ? 'short' : 'long'));
+                row.appendChild(dot);
             });
+            dotsEl.appendChild(row);
         });
 }
 
